@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zerochef"
+version = "1.0.0"
+description = "ZeroChef: open-vocabulary online temporal action segmentation in egocentric procedural videos"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Simone Battiato" },
+  { name = "Emanuele Galiano" },
+  { name = "Michela Maria Tasca" },
+  { name = "Antonino Furnari" },
+]
+keywords = ["egocentric vision", "temporal action segmentation", "open vocabulary", "online", "procedural videos"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "numpy>=1.24",
+  "torch>=2.1",
+]
+
+[project.optional-dependencies]
+# temporal modules: MiniROAD and ProTAS need nothing more than torch
+xlstm = [
+  "xlstm==2.0.5",
+  "mlstm_kernels==2.0.2",
+  "dacite==1.9.2",
+  "omegaconf==2.3.0",
+  "antlr4-python3-runtime==4.9.3",
+  "einops==0.8.2",
+  "ninja",
+]
+mamba = [
+  "mamba_ssm==2.3.2.post1",   # builds CUDA kernels: needs nvcc
+  "einops==0.8.2",
+]
+# feature extraction; EgoVideo's text tower needs transformers 4.29, see the documentation
+features = [
+  "opencv-python>=4.8",
+  "timm==0.6.13",
+  "easydict",
+  "einops==0.8.2",
+  "transformers==4.29.2",
+]
+plots = ["matplotlib>=3.7"]
+test = ["pytest>=7"]
+docs = ["sphinx>=7", "furo"]
+
+[project.urls]
+Homepage = "https://coai-iplab.github.io/ZeroChef/"
+Documentation = "https://coai-iplab.github.io/ZeroChef/docs/"
+Repository = "https://github.com/coai-iplab/ZeroChef"
+
+[tool.setuptools.packages.find]
+include = ["zerochef*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

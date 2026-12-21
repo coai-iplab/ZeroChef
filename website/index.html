@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeroChef: Benchmarking Open Vocabulary Online Temporal Action Segmentation in Egocentric Procedural Vision (VISAPP 2027)</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <meta name="description" content="ZeroChef is a benchmark for online open-vocabulary key-step segmentation in egocentric procedural videos: key-steps are given as text at inference time and every frame is labelled from the current and past frames only. Six EgoProceL subsets (323 videos, 126 key-steps), specialist, generalist and zero-shot (leave-one-dataset-out) settings, and a baseline with a frozen EgoVideo encoder, a causal temporal module and the key-step text embeddings as the classifier. VISAPP 2027." />
+  <meta name="keywords" content="online temporal action segmentation, open-vocabulary temporal action segmentation, key-step segmentation, egocentric video, procedural video, zero-shot transfer, leave-one-dataset-out, LODO, EgoProceL, EGTEA Gaze+, CMU-MMAC, MECCANO, EPIC-Tents, PC Assembly, PC Disassembly, EgoVideo, video-language model, Mamba, xLSTM, MiniROAD, ProTAS, VISAPP 2027" />
+  <meta name="author" content="Simone Battiato, Emanuele Galiano, Michela Maria Tasca, Antonino Furnari" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#f6f8fb" />
+  <link rel="canonical" href="https://coai-iplab.github.io/ZeroChef/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ZeroChef" />
+  <meta property="og:title" content="ZeroChef: Benchmarking Open Vocabulary Online Temporal Action Segmentation in Egocentric Procedural Vision" />
+  <meta property="og:description" content="A benchmark for online open-vocabulary key-step segmentation in egocentric procedural videos, with a baseline that uses the key-step text embeddings as the classifier, so that a single trained model segments new procedures zero-shot. Six egocentric datasets, 323 videos, 126 key-steps. VISAPP 2027." />
+  <meta property="og:url" content="https://coai-iplab.github.io/ZeroChef/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="ZeroChef: Benchmarking Open Vocabulary Online Temporal Action Segmentation in Egocentric Procedural Vision" />
+  <meta name="twitter:description" content="Online open-vocabulary key-step segmentation in egocentric procedural videos: key-steps given as text, one model for new procedures, zero-shot. VISAPP 2027." />
+  <meta name="citation_title" content="ZeroChef: Benchmarking Open Vocabulary Online Temporal Action Segmentation in Egocentric Procedural Vision" />
+  <meta name="citation_author" content="Battiato, Simone" />
+  <meta name="citation_author" content="Galiano, Emanuele" />
+  <meta name="citation_author" content="Tasca, Michela Maria" />
+  <meta name="citation_author" content="Furnari, Antonino" />
+  <meta name="citation_publication_date" content="2027" />
+  <meta name="citation_conference_title" content="International Conference on Computer Vision Theory and Applications (VISAPP)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://coai-iplab.github.io/ZeroChef/#coai",
+      "name": "Co-AI Research Group, University of Catania",
+      "url": "https://coai-iplab.github.io/",
+      "parentOrganization": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Catania",
+        "url": "https://www.unict.it/"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://coai-iplab.github.io/ZeroChef/#website",
+      "url": "https://coai-iplab.github.io/ZeroChef/",
+      "name": "ZeroChef",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://coai-iplab.github.io/ZeroChef/#coai"
+      }
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://coai-iplab.github.io/ZeroChef/#paper",
+      "headline": "ZeroChef: Benchmarking Open Vocabulary Online Temporal Action Segmentation in Egocentric Procedural Vision",
+      "name": "ZeroChef: Benchmarking Open Vocabulary Online Temporal Action Segmentation in Egocentric Procedural Vision",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Simone Battiato",
+          "affiliation": {
+            "@id": "https://coai-iplab.github.io/ZeroChef/#coai"
+          }
+        },
+        {
+          "@type": "Person",
+          "name": "Emanuele Galiano",
+          "affiliation": {
+            "@id": "https://coai-iplab.github.io/ZeroChef/#coai"
+          },
+          "url": "https://emanuelegaliano.github.io"
+        },
+        {
+          "@type": "Person",
+          "name": "Michela Maria Tasca",
+          "affiliation": {
+            "@id": "https://coai-iplab.github.io/ZeroChef/#coai"
+          }
+        },
+        {
+          "@type": "Person",
+          "name": "Antonino Furnari",
+          "url": "https://antoninofurnari.github.io",
+          "affiliation": {
+            "@id": "https://coai-iplab.github.io/ZeroChef/#coai"
+          }
+        }
+      ],
+      "isPartOf": {
+        "@type": "Book",
+        "name": "Proceedings of the International Conference on Computer Vision Theory and Applications (VISAPP)"
+      },
+      "url": "https://coai-iplab.github.io/ZeroChef/",
+      "image": "https://coai-iplab.github.io/ZeroChef/assets/teaser.svg",
+      "abstract": "Online temporal action segmentation of egocentric procedural videos is a key capability for wearable assistants, which must recognise the ongoing key-step from past observations only. However, current online approaches rely on closed vocabularies fixed at training time, so that each unseen procedure requires new annotated videos and a dedicated model. While open-vocabulary recognition has removed this constraint in image recognition and detection, its extension to online segmentation remains under-explored. To fill this gap, we introduce ZeroChef, a benchmark for online open-vocabulary key-step segmentation, where key-steps are given as text at inference time. We further propose a diagnostic baseline that couples a frozen video-language encoder with a lightweight causal temporal module and uses the key-step text embeddings as the classifier, so that a single trained model segments new procedures zero-shot. Experiments on six egocentric procedural datasets show that this approach performs on par with closed-vocabulary models, while enabling zero-shot transfer to unseen datasets that recovers about one third of in-domain performance, and about half when a procedure with near-identical steps was seen in training. Together, our benchmark and baseline pave the way to open-vocabulary segmentation models trained once and deployed anywhere.",
+      "keywords": "Egocentric Vision, Temporal Action Segmentation, Online Action Segmentation, Open-Vocabulary Recognition, Zero-Shot Transfer, Procedural Videos",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://coai-iplab.github.io/ZeroChef/#code",
+      "name": "ZeroChef",
+      "codeRepository": "https://github.com/coai-iplab/ZeroChef",
+      "url": "https://github.com/coai-iplab/ZeroChef",
+      "programmingLanguage": "Python",
+      "description": "Python package (import zerochef as zc) with the original code of the ZeroChef paper, with which every experiment of the paper can be rerun. No features or checkpoints are distributed: videos and EgoProceL annotations come from their original sources, and EgoVideo features are extracted with the provided code.",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Simone Battiato"
+        },
+        {
+          "@type": "Person",
+          "name": "Emanuele Galiano",
+          "url": "https://emanuelegaliano.github.io"
+        },
+        {
+          "@type": "Person",
+          "name": "Michela Maria Tasca"
+        },
+        {
+          "@type": "Person",
+          "name": "Antonino Furnari",
+          "url": "https://antoninofurnari.github.io"
+        }
+      ],
+      "publisher": {
+        "@id": "https://coai-iplab.github.io/ZeroChef/#coai"
+      },
+      "citation": {
+        "@id": "https://coai-iplab.github.io/ZeroChef/#paper"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <nav class="nav wrap" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="ZeroChef, back to top" data-scroll-top>
+        <span class="wordmark">ZeroChef</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+        <span></span><span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#benchmark">Benchmark</a>
+        <a href="#method">Method</a>
+        <a href="#settings">Settings</a>
+        <a href="#results">Results</a>
+        <a href="#zero-shot">Zero-shot</a>
+        <a href="#code">Code</a>
+        <a href="#cite">Cite</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy reveal">
+          <p class="venue-badge">VISAPP 2027</p>
+          <h1 id="page-title" class="wordmark">ZeroChef</h1>
+          <h2 class="paper-title">Benchmarking Open Vocabulary Online Temporal Action Segmentation in Egocentric Procedural Vision</h2>
+          <div class="paper-meta" aria-label="Paper authors and affiliation">
+            <p class="authors">
+              Simone Battiato,
+              <a href="https://emanuelegaliano.github.io" target="_blank" rel="noopener noreferrer">Emanuele Galiano</a>,
+              Michela Maria Tasca,
+              <a href="https://antoninofurnari.github.io" target="_blank" rel="noopener noreferrer">Antonino Furnari</a>
+            </p>
+            <p class="affiliation">
+              <a href="https://coai-iplab.github.io/" target="_blank" rel="noopener noreferrer">Co-AI Research Group</a>, Department of Mathematics and Computer Science, University of Catania
+            </p>
+          </div>
+          <p class="summary">
+            ZeroChef is a benchmark for <strong>online open-vocabulary key-step segmentation</strong> of egocentric
+            procedural videos: the key-steps are given as text at inference time, and every frame is labelled from
+            the current and past frames only. Its diagnostic baseline couples a frozen video-language encoder with a
+            lightweight causal temporal module and uses the <strong>key-step text embeddings as the classifier</strong>,
+            so that a single trained model segments new procedures zero-shot. On six egocentric procedural datasets it
+            performs on par with closed-vocabulary models.
+          </p>
+          <div class="release-banner" role="status">
+            <strong>CODE RELEASED</strong>
+            <span>The code to rerun every experiment of the paper is on GitHub.</span>
+          </div>
+          <ul class="hero-badges" aria-label="Core benchmark properties">
+            <li>Online (causal)</li>
+            <li>Open vocabulary</li>
+            <li>Zero-shot (LODO)</li>
+            <li>6 egocentric datasets</li>
+            <li>323 videos</li>
+            <li>126 key-steps</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn disabled" role="link" aria-disabled="true" title="The paper will be linked here once it is online">
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm-1 1.9L18.1 9H13V3.9ZM8 12.5h8V14H8v-1.5Zm0 3.5h8v1.5H8V16Z" />
+              </svg>
+              <span>Paper</span>
+              <span class="soon">coming soon</span>
+            </a>
+            <a class="btn primary" href="https://github.com/coai-iplab/ZeroChef" target="_blank" rel="noopener noreferrer">
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.99 10.99 0 0 1 5.75 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.42-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+              </svg>
+              <span>Code on GitHub</span>
+            </a>
+            <a class="btn docs-button" href="https://coai-iplab.github.io/ZeroChef/docs/">
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6.5 2H20v15H6.5a1.5 1.5 0 0 0 0 3H20v2H6.5A3.5 3.5 0 0 1 3 18.5v-13A3.5 3.5 0 0 1 6.5 2ZM8 6v1.6h8V6H8Zm0 3.4V11h5.5V9.4H8Z" />
+              </svg>
+              <span>Documentation</span>
+            </a>
+            <a class="btn ghost" href="#cite">Cite</a>
+          </div>
+        </div>
+        <figure class="teaser teaser-split reveal">
+          <img src="assets/teaser.svg" width="341" height="351" alt="Figure 1 of the paper. Top, closed vocabulary: one temporal action segmentation model per procedure, each with its own fixed classes; EGTEA Gaze+ cooking and MECCANO toy assembly have their own models, and a new procedure such as EPIC-Tents needs a new model. Bottom, ZeroChef: one online model receives each video together with its key-steps as text and outputs an online segmentation; EGTEA Gaze+ and MECCANO are seen in training, while EPIC-Tents is segmented zero-shot." />
+          <figcaption>
+            <p class="eyebrow">Figure 1</p>
+            <h3>One online model, key-steps as text.</h3>
+            <p><span class="legend-chip top">Top</span>Closed-vocabulary segmentation fixes the key-steps at training time: each procedure has its own model, and a new procedure needs new annotated videos and retraining.</p>
+            <p><span class="legend-chip bottom">Bottom</span>In ZeroChef a single online model takes the key-steps as text, so a new procedure only requires a new list of key-steps.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section wrap" id="benchmark" aria-labelledby="benchmark-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">Benchmark</p>
+        <h2 id="benchmark-title">Key-steps as text, predictions online.</h2>
+        <p class="lead">
+          Every frame of an untrimmed egocentric video is assigned a key-step, given as a sentence, or the
+          background, using only the current and past frames. Six subsets with the EgoProceL annotations, each
+          split into three folds over videos.
+        </p>
+      </div>
+      <figure class="table-figure reveal">
+        <div class="table-wrap">
+          <table class="data-table stats-table" id="table-subsets">
+            <thead>
+              <tr><th scope="col">Subset</th><th scope="col">Videos</th><th scope="col">Key-steps</th><th scope="col">Background</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">EGTEA Gaze+</th><td>86</td><td>50</td><td>77.5%</td></tr>
+              <tr><th scope="row">CMU-MMAC</th><td>162</td><td>30</td><td>63.6%</td></tr>
+              <tr><th scope="row">MECCANO</th><td>17</td><td>17</td><td>50.1%</td></tr>
+              <tr><th scope="row">EPIC-Tents</th><td>29</td><td>11</td><td>36.5%</td></tr>
+              <tr><th scope="row">PC Disassembly</th><td>15</td><td>9</td><td>27.7%</td></tr>
+              <tr><th scope="row">PC Assembly</th><td>14</td><td>9</td><td>20.9%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption class="table-caption">Statistics of the six subsets of ZeroChef (Table 1 of the paper), with the key-step annotations released with EgoProceL. Background is the share of frames with no key-step in progress.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section wrap" id="method" aria-labelledby="method-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">Method</p>
+        <h2 id="method-title">Text embeddings as the classifier.</h2>
+        <p class="lead">
+          A frozen video encoder (EgoVideo), a light causal temporal module, the only trained component, and the
+          key-step text embeddings as the classifier. Four temporal modules are compared: Mamba, xLSTM, MiniROAD and
+          ProTAS.
+        </p>
+      </div>
+      <figure class="figure-card reveal">
+        <img src="assets/method.svg" width="709" height="198" loading="lazy" alt="Figure 2 of the paper. Past and current frames of a tent-assembly video enter a frozen video encoder; future frames are not used. A trained causal temporal module g turns the frame features into a refined feature v_t. The key-steps as text, such as doing nothing, cut vegetables, remove the ram, spread tent and insert stake, are embedded by a frozen text encoder into the rows T_0 to T_C. The logits z_c are s times the cosine between v_t and T_c for every class c, and the argmax gives the prediction spread tent, compared with the ground truth." />
+          <figcaption>
+            <strong>Figure 2.</strong> Each incoming frame is embedded by the frozen video encoder and refined by the
+            causal temporal module <em>g</em>, the only trained component, which uses the past and current frames only.
+            Key-steps are embedded once by the frozen text encoder into <em>T</em>, and the logits are the scaled
+            cosine similarities between the refined feature and the rows of <em>T</em>. Changing the list of key-steps
+            changes the vocabulary, with no retraining.
+          </figcaption>
+        </figure>
+    </section>
+
+    <section class="section wrap" id="settings" aria-labelledby="settings-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">Settings</p>
+        <h2 id="settings-title">Specialist, generalist, zero-shot.</h2>
+      </div>
+      <div class="settings-grid">
+        <figure class="figure-card reveal">
+          <img src="assets/settings.svg" width="340" height="170" loading="lazy" alt="Figure 3 of the paper. Four domains D1 to D4 in three rows. Specialist: trained and tested on D1 with the key-steps of D1. Generalist: trained on D1 to D4 with the key-steps of all four, tested on D1 with the key-steps of D1. Zero-shot (LODO): trained on D2 to D4, tested on D1, whose key-steps are unseen in training; each domain is held out in turn." />
+          <figcaption>
+            <strong>Figure 3.</strong> Each square represents videos from a domain, used for training (indigo) or
+            testing (coral). The bar underneath represents the corresponding key-step names, given to the model as
+            text (teal). Dashed: key-steps that enter the model only at test time (zero-shot setting, LODO).
+          </figcaption>
+        </figure>
+        <div class="setting-list">
+          <article class="setting reveal">
+            <h3>Specialist <small>fully supervised</small></h3>
+            <p>Trained and tested on one subset, with its own key-steps.</p>
+          </article>
+          <article class="setting generalist reveal">
+            <h3>Generalist <small>multi-domain</small></h3>
+            <p>Trained on all six subsets; tested with the key-steps of the video&rsquo;s subset.</p>
+          </article>
+          <article class="setting zeroshot reveal">
+            <h3>Zero-shot <small>LODO</small></h3>
+            <p>Trained on five subsets and tested on the sixth, whose key-steps enter only as text.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="results" aria-labelledby="results-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">Results</p>
+        <h2 id="results-title">Open vocabulary, at little or no cost.</h2>
+        <p class="lead">
+          On the procedures seen in training, text embeddings match a learned classifier, and a single generalist
+          matches the six specialists.
+        </p>
+      </div>
+      <figure class="table-figure reveal">
+        <div class="table-wrap">
+          <table class="data-table num-table" id="table-open-closed">
+            <thead>
+              <tr>
+                <th scope="col" rowspan="2">Temporal module</th>
+                <th scope="col" rowspan="2">Classifier</th>
+                <th scope="colgroup" colspan="3" class="sep">Specialists</th>
+                <th scope="colgroup" colspan="3" class="sep">Generalists</th>
+              </tr>
+              <tr>
+                <th scope="col" class="sep">Acc</th><th scope="col">Edit</th><th scope="col">F1@50</th>
+                <th scope="col" class="sep">Acc</th><th scope="col">Edit</th><th scope="col">F1@50</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" rowspan="2">Mamba</th>
+                <th scope="row" class="row-sub">Closed voc.</th>
+                <td class="sep">77.8<span class="sd">&plusmn;0.2</span></td><td>61.1<span class="sd">&plusmn;0.6</span></td><td>43.9<span class="sd">&plusmn;1.1</span></td>
+                <td class="sep">77.7<span class="sd">&plusmn;0.4</span></td><td>59.4<span class="sd">&plusmn;1.9</span></td><td>44.2<span class="sd">&plusmn;0.8</span></td>
+              </tr>
+              <tr class="ours">
+                <th scope="row" class="row-sub">Open voc.</th>
+                <td class="sep">77.6<span class="sd">&plusmn;0.1</span></td><td>61.1<span class="sd">&plusmn;0.9</span></td><td>44.4<span class="sd">&plusmn;0.5</span></td>
+                <td class="sep"><strong>78.4</strong><span class="sd">&plusmn;0.2</span></td><td>60.3<span class="sd">&plusmn;0.2</span></td><td>44.4<span class="sd">&plusmn;0.3</span></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" rowspan="2">xLSTM</th>
+                <th scope="row" class="row-sub">Closed voc.</th>
+                <td class="sep">77.4<span class="sd">&plusmn;0.2</span></td><td>61.0<span class="sd">&plusmn;0.8</span></td><td>43.7<span class="sd">&plusmn;0.2</span></td>
+                <td class="sep">78.2<span class="sd">&plusmn;0.2</span></td><td>61.4<span class="sd">&plusmn;0.1</span></td><td>44.4<span class="sd">&plusmn;0.1</span></td>
+              </tr>
+              <tr class="ours">
+                <th scope="row" class="row-sub">Open voc.</th>
+                <td class="sep"><strong>77.9</strong><span class="sd">&plusmn;0.0</span></td><td>60.4<span class="sd">&plusmn;0.9</span></td><td>43.4<span class="sd">&plusmn;1.5</span></td>
+                <td class="sep">78.3<span class="sd">&plusmn;0.2</span></td><td>61.1<span class="sd">&plusmn;0.3</span></td><td>45.1<span class="sd">&plusmn;0.2</span></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" rowspan="2">ProTAS</th>
+                <th scope="row" class="row-sub">Closed voc.</th>
+                <td class="sep">74.0<span class="sd">&plusmn;0.5</span></td><td>53.7<span class="sd">&plusmn;0.6</span></td><td>35.8<span class="sd">&plusmn;1.0</span></td>
+                <td class="sep">75.8<span class="sd">&plusmn;0.2</span></td><td>56.6<span class="sd">&plusmn;0.5</span></td><td>38.9<span class="sd">&plusmn;0.5</span></td>
+              </tr>
+              <tr class="ours">
+                <th scope="row" class="row-sub">Open voc.</th>
+                <td class="sep">74.4<span class="sd">&plusmn;0.1</span></td><td>55.1<span class="sd">&plusmn;0.5</span></td><td>38.0<span class="sd">&plusmn;0.5</span></td>
+                <td class="sep">74.8<span class="sd">&plusmn;0.3</span></td><td>56.8<span class="sd">&plusmn;0.2</span></td><td>39.7<span class="sd">&plusmn;0.7</span></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" rowspan="2">MiniROAD</th>
+                <th scope="row" class="row-sub">Closed voc.</th>
+                <td class="sep">77.3<span class="sd">&plusmn;0.2</span></td><td><strong>62.6</strong><span class="sd">&plusmn;0.7</span></td><td>43.8<span class="sd">&plusmn;1.5</span></td>
+                <td class="sep">78.2<span class="sd">&plusmn;0.4</span></td><td><strong>63.9</strong><span class="sd">&plusmn;1.4</span></td><td>46.9<span class="sd">&plusmn;0.7</span></td>
+              </tr>
+              <tr class="ours">
+                <th scope="row" class="row-sub">Open voc.</th>
+                <td class="sep">77.7<span class="sd">&plusmn;0.3</span></td><td>62.4<span class="sd">&plusmn;1.0</span></td><td><strong>44.9</strong><span class="sd">&plusmn;1.5</span></td>
+                <td class="sep">78.1<span class="sd">&plusmn;0.3</span></td><td>63.2<span class="sd">&plusmn;0.3</span></td><td><strong>47.2</strong><span class="sd">&plusmn;0.7</span></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="row" colspan="2">Cosine-match</th>
+                <td class="sep">12.2</td><td>11.2</td><td>2.1</td>
+                <td class="sep">12.2</td><td>11.2</td><td>2.1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption class="table-caption">Open vs. closed vocabulary, for specialists and generalists, with the causal mode filter (mode-filter half of Table 2 of the paper). At test time a generalist uses only the key-steps of the subset plus the background. Mean over six subsets, 3 seeds; &plusmn;: standard deviation across seeds; best per column in bold. Highlighted rows: open vocabulary (text embeddings as the classifier).</figcaption>
+      </figure>
+    </section>
+
+    <section class="section wrap" id="zero-shot" aria-labelledby="zero-shot-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">Zero-shot transfer</p>
+        <h2 id="zero-shot-title">New datasets, given only their key-steps.</h2>
+        <p class="lead">
+          Trained on five subsets and tested on the sixth, whose key-steps enter only as text, the models roughly
+          double the Edit of the training-free cosine-match; 10% of the target videos roughly double it again.
+        </p>
+      </div>
+      <figure class="table-figure reveal">
+        <div class="table-wrap">
+          <table class="data-table num-table" id="table-lodo">
+            <thead>
+              <tr>
+                <th scope="col" rowspan="2">Temporal module</th>
+                <th scope="colgroup" colspan="2" class="sep">Cosine-match</th>
+                <th scope="colgroup" colspan="2" class="sep">LODO</th>
+                <th scope="colgroup" colspan="2" class="sep">LODO + 10%</th>
+                <th scope="colgroup" colspan="2" class="sep">Specialist</th>
+              </tr>
+              <tr>
+                <th scope="col" class="sep">Acc</th><th scope="col">Edit</th>
+                <th scope="col" class="sep">Acc</th><th scope="col">Edit</th>
+                <th scope="col" class="sep">Acc</th><th scope="col">Edit</th>
+                <th scope="col" class="sep">Acc</th><th scope="col">Edit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Mamba</th><td class="sep">12.2</td><td>11.2</td><td class="sep">52.3</td><td><strong>21.4</strong></td><td class="sep">68.3</td><td>43.2</td><td class="sep">77.6</td><td>61.1</td></tr>
+              <tr><th scope="row">xLSTM</th><td class="sep">12.2</td><td>11.2</td><td class="sep">51.8</td><td><strong>21.4</strong></td><td class="sep">68.5</td><td>42.9</td><td class="sep"><strong>77.9</strong></td><td>60.4</td></tr>
+              <tr><th scope="row">ProTAS</th><td class="sep">12.2</td><td>11.2</td><td class="sep">47.6</td><td>15.9</td><td class="sep">63.1</td><td>37.8</td><td class="sep">74.4</td><td>55.1</td></tr>
+              <tr><th scope="row">MiniROAD</th><td class="sep">12.2</td><td>11.2</td><td class="sep"><strong>53.7</strong></td><td>20.7</td><td class="sep"><strong>69.7</strong></td><td><strong>45.5</strong></td><td class="sep">77.7</td><td><strong>62.4</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption class="table-caption">Zero-shot transfer (LODO), LODO fine-tuned on 10% of the target videos, and specialists trained on the target subset (Table 4 of the paper). Causal mode filter, mean over six subsets and 3 seeds.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section wrap" id="code" aria-labelledby="code-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">Code</p>
+        <h2 id="code-title">Rerun the experiments from Python.</h2>
+      </div>
+      <div class="code-box reveal">
+        <pre><code><span class="kw">import</span> zerochef <span class="kw">as</span> zc
+
+zc.configure(root=<span class="str">"/data/zerochef"</span>)
+<span class="kw">print</span>(zc.paper.table2())</code></pre>
+        <div class="code-actions">
+          <a class="btn primary" href="https://github.com/coai-iplab/ZeroChef" target="_blank" rel="noopener noreferrer">Open the repository</a>
+          <a class="btn ghost" href="https://coai-iplab.github.io/ZeroChef/docs/">Read the documentation</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="cite" aria-labelledby="cite-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">Citation</p>
+        <h2 id="cite-title">Cite ZeroChef.</h2>
+        <p class="lead">
+          Simone Battiato, Emanuele Galiano, Michela Maria Tasca, Antonino Furnari. <em>ZeroChef: Benchmarking Open
+          Vocabulary Online Temporal Action Segmentation in Egocentric Procedural Vision.</em> Proceedings of the
+          International Conference on Computer Vision Theory and Applications (VISAPP), 2027.
+        </p>
+      </div>
+      <div class="cite-box reveal">
+        <pre id="bibtex"><code>@inproceedings{battiato2027zerochef,
+  title     = {{ZeroChef}: Benchmarking Open Vocabulary Online Temporal Action Segmentation in Egocentric Procedural Vision},
+  author    = {Battiato, Simone and Galiano, Emanuele and Tasca, Michela Maria and Furnari, Antonino},
+  booktitle = {Proceedings of the International Conference on Computer Vision Theory and Applications (VISAPP)},
+  year      = {2027}
+}</code></pre>
+        <div class="cite-actions">
+          <button class="btn ghost" type="button" data-copy="#bibtex">Copy BibTeX</button>
+          <a class="btn ghost" href="citation.bib" download>Download .bib</a>
+          <span class="copy-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p>ZeroChef &middot; <a href="https://coai-iplab.github.io/">Co-AI Research Group</a>, University of Catania &middot; 2027</p>
+    <div class="footer-links">
+      <a href="https://github.com/coai-iplab/ZeroChef">GitHub</a>
+      <a href="https://coai-iplab.github.io/ZeroChef/docs/">Documentation</a>
+      <a href="https://coai-iplab.github.io/">Co-AI Research Group</a>
+      <a href="#top" data-scroll-top>Back to top</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

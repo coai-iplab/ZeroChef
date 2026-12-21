@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "ZeroChef"
+type: software
+authors:
+  - family-names: Battiato
+    given-names: Simone
+  - family-names: Galiano
+    given-names: Emanuele
+  - family-names: Tasca
+    given-names: Michela Maria
+  - family-names: Furnari
+    given-names: Antonino
+repository-code: "https://github.com/coai-iplab/ZeroChef"
+url: "https://coai-iplab.github.io/ZeroChef/"
+preferred-citation:
+  type: conference-paper
+  title: "ZeroChef: Benchmarking Open Vocabulary Online Temporal Action Segmentation in Egocentric Procedural Vision"
+  authors:
+    - family-names: Battiato
+      given-names: Simone
+    - family-names: Galiano
+      given-names: Emanuele
+    - family-names: Tasca
+      given-names: Michela Maria
+    - family-names: Furnari
+      given-names: Antonino
+  collection-title: "Proceedings of the International Conference on Computer Vision Theory and Applications (VISAPP)"
+  year: 2027

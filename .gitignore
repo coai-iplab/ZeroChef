@@ -1,0 +1,22 @@
+# data and results (never committed; anchored so that zerochef/data/ is kept)
+/data/
+/runs/
+*.npy
+*.npz
+*.pt
+*.pth
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+
+# documentation build
+docs/_build/
+_site/
+
+.DS_Store

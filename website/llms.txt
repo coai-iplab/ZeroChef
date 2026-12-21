@@ -1,0 +1,26 @@
+# ZeroChef
+
+> ZeroChef is a benchmark for online open-vocabulary key-step segmentation in egocentric procedural videos, introduced in the VISAPP 2027 paper "ZeroChef: Benchmarking Open Vocabulary Online Temporal Action Segmentation in Egocentric Procedural Vision" by Simone Battiato, Emanuele Galiano, Michela Maria Tasca and Antonino Furnari (Co-AI Research Group, Department of Mathematics and Computer Science, University of Catania). Key-steps are given as text at inference time and every frame is labelled from the current and past frames only. A diagnostic baseline couples a frozen video-language encoder with a lightweight causal temporal module and uses the key-step text embeddings as the classifier, so that a single trained model segments new procedures zero-shot.
+
+## Key facts
+
+- Task: online (causal) temporal action segmentation of egocentric procedural videos into key-steps plus background, with the key-steps given as sentences; the vocabulary is an input of the model.
+- Data: six subsets with the key-step annotations released with EgoProceL: EGTEA Gaze+ (86 videos, 50 key-steps), CMU-MMAC (162, 30), MECCANO (17, 17), EPIC-Tents (29, 11), PC Disassembly (15, 9), PC Assembly (14, 9); 323 videos and 126 distinct key-steps. Three folds over videos per subset, 3 seeds.
+- Settings: specialist (one subset), generalist (union of the six subsets, tested with the key-steps of the video's subset) and zero-shot leave-one-dataset-out (LODO: trained on five subsets, tested on the sixth, whose key-steps enter only as text).
+- Baseline: frozen EgoVideo features (1.5 fps, 2 s clips, d = 512), a causal temporal module (Mamba, xLSTM, MiniROAD or ProTAS), logits as scaled cosine similarities with the key-step text embeddings (tau = 0.07), causal mode filter over the current and four preceding frames. Baselines: training-free cosine-match and closed-vocabulary heads.
+- Metrics: frame accuracy (Acc), segmental edit score (Edit) and F1@50; background runs are not segments.
+- Seen domains (mode filter, mean over six subsets): open-vocabulary heads are on par with closed-vocabulary heads; MiniROAD reaches 62.4 Edit as specialist and 63.2 as generalist with the text head; cosine-match reaches 11.2.
+- Zero-shot (LODO): 15.9 (ProTAS) to 21.4 (Mamba, xLSTM) Edit, against 11.2 for cosine-match and 55.1 to 62.4 for the specialists; with MiniROAD, PC Assembly and PC Disassembly reach 37.2 and 49.0 Edit. 10% of the target videos roughly double the Edit.
+- Rephrased key-steps: Edit drops by about 15 points for models trained on the target domain, about 9 with paraphrase augmentation, and 2.3 in LODO (MiniROAD).
+- Release: the code, as a Python package (import zerochef as zc) with which every experiment of the paper can be rerun. No features or checkpoints are distributed: videos and EgoProceL annotations come from their original sources, and EgoVideo features are extracted with the provided code.
+
+## Links
+
+- [Project page](https://coai-iplab.github.io/ZeroChef/)
+- [Code on GitHub](https://github.com/coai-iplab/ZeroChef)
+- [Documentation](https://coai-iplab.github.io/ZeroChef/docs/)
+- [Co-AI Research Group](https://coai-iplab.github.io/)
+
+## Citation
+
+Battiato, S., Galiano, E., Tasca, M. M., Furnari, A. (2027). ZeroChef: Benchmarking Open Vocabulary Online Temporal Action Segmentation in Egocentric Procedural Vision. Proceedings of the International Conference on Computer Vision Theory and Applications (VISAPP).
