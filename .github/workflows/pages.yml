@@ -1,10 +1,10 @@
 # Builds the project page (website/) and the documentation (docs/, served under /docs/) and
-# publishes them with GitHub Pages. It runs only when started by hand (Actions > Pages > Run
-# workflow), after Pages is enabled with "GitHub Actions" as source in the repository settings.
-# To publish on every push to main, add:  push: {branches: [main]}
+# publishes them with GitHub Pages, on every push to main or by hand (Actions > Pages > Run workflow).
 name: Pages
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

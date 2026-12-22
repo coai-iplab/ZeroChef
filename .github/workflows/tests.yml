@@ -1,7 +1,9 @@
-# Runs the test suite. It runs only when started by hand (Actions > Tests > Run workflow).
+# Runs the test suite on every push to main or by hand (Actions > Tests > Run workflow).
 name: Tests
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 jobs:

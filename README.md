@@ -126,3 +126,9 @@ ZeroChef builds on [EgoVideo](https://github.com/OpenGVLab/EgoVideo) for feature
 embeddings, and on the key-step annotations of [EgoProceL](https://sid2697.github.io/egoprocel/).
 The MiniROAD and ProTAS temporal modules are transcribed from the repositories of their authors;
 xLSTM and Mamba come from the `xlstm` and `mamba_ssm` packages.
+
+## Licence
+
+The code is released under the [MIT licence](LICENSE). The MiniROAD module (Apache-2.0), the ProTAS
+module (no licence declared by its authors) and the EgoVideo patch keep the terms of their authors:
+see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Videos and annotations have their own terms.

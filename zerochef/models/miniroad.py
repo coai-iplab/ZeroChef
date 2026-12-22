@@ -8,6 +8,9 @@ of ZeroChef.
 The input embedding size is ``2 * hidden`` (the original configuration uses 2048 and 1024 on
 2048-d features); with 512-d EgoVideo features and ``hidden=512`` the model has about 3.15M
 parameters.
+
+Derived from https://github.com/jbistanbul/MiniROAD (Apache-2.0), modified; see
+THIRD_PARTY_NOTICES.md.
 """
 from __future__ import annotations
 

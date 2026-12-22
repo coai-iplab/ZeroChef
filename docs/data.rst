@@ -24,8 +24,8 @@ Subsets
 ==================  ======  ======================================================================================
 Subset              Videos  Videos from
 ==================  ======  ======================================================================================
-EGTEA Gaze+             86  `EGTEA Gaze+ <https://cbs.ic.gatech.edu/fpv/>`_
-CMU-MMAC               162  `CMU-MMAC <http://kitchen.cs.cmu.edu/>`_ (egocentric camera)
+EGTEA Gaze+             86  `EGTEA Gaze+ <https://arxiv.org/abs/2006.00626>`_
+CMU-MMAC               162  `CMU-MMAC <https://www.ri.cmu.edu/project/multimodal-data-collection>`_ (egocentric camera)
 MECCANO                 17  `MECCANO <https://iplab.dmi.unict.it/MECCANO/>`_
 EPIC-Tents              29  `EPIC-Tents <https://data.bris.ac.uk/data/dataset/2ite3tu1u53n42hjfh3886sa86>`_
 PC Assembly             14  `EgoProceL <https://sid2697.github.io/egoprocel/>`_

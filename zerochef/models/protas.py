@@ -15,6 +15,10 @@ passed as in MS-TCN.
 
 Causality. Dilated convolutions are padded twice on the left and the tail is cut, so window ``t``
 never sees ``t + 1``.
+
+Derived from https://github.com/Yuhan-Shen/ProTAS, which declares no licence, and through it from
+MS-TCN (MIT with Commons Clause). The MIT licence of ZeroChef does not cover this file; see
+THIRD_PARTY_NOTICES.md.
 """
 from __future__ import annotations
 

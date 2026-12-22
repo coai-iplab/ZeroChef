@@ -11,6 +11,7 @@ authors:
     given-names: Michela Maria
   - family-names: Furnari
     given-names: Antonino
+license: MIT
 repository-code: "https://github.com/coai-iplab/ZeroChef"
 url: "https://coai-iplab.github.io/ZeroChef/"
 preferred-citation:
