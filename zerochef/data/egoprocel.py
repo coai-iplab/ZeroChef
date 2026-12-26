@@ -27,6 +27,7 @@ every row is assigned to the canonical description with the largest token overla
 """
 from __future__ import annotations
 
+import fnmatch
 import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass
@@ -43,6 +44,11 @@ _STEP_RE = re.compile(r"^\s*(\d+)\s*[.\s]\s*(.+)$")
 #: CMU-MMAC has five synchronised cameras with identical annotations; 7150991 is the egocentric one.
 CMU_VIEW = "7150991"
 CMU_FPS = 30
+#: CMU-MMAC annotation files left out of the paper's 162 videos (166 egocentric files in all):
+#: ``S35_7150991-158`` repeats ``S35_Eggs_7150991-158`` under a malformed name and has no feature
+#: file. The other three, in folders spelled ``*_video``, are not matched by the case-sensitive
+#: pattern ``*_Video`` (see :func:`_glob`).
+CMU_EXCLUDE = frozenset({"S35_7150991-158"})
 #: MECCANO: one egocentric view, flat layout (a single task), 12 fps.
 MECCANO_FPS = 12.0
 #: PC Assembly / Disassembly: flat layout, mixed frame rates (23.976, 59.94 and 11.988 fps).
@@ -92,6 +98,16 @@ def _parse_csv(path: Path) -> list[tuple[float, float, int, str]]:
     return rows
 
 
+def _glob(root: Path, pattern: str) -> list[Path]:
+    """``root.glob(pattern)``, sorted and case-sensitive on every platform.
+
+    ``Path.glob`` ignores case on Windows and macOS, where ``*_Video`` would also match the three
+    CMU-MMAC folders spelled ``*_video`` and give 166 videos instead of 162.
+    """
+    return sorted(f for f in root.glob(pattern)
+                  if fnmatch.fnmatchcase(f.relative_to(root).as_posix(), pattern))
+
+
 def load_recipe(ann_root: str | Path, recipe: str, glob_pat: str = "*.csv") -> dict:
     """One recipe folder as ``{classes: [background, step1, ...], videos: {video: [(start, end, cls)]}}``.
 
@@ -99,7 +115,7 @@ def load_recipe(ann_root: str | Path, recipe: str, glob_pat: str = "*.csv") -> d
     ``*_Video/*7150991*.csv`` for CMU-MMAC (nested, egocentric camera only).
     """
     rdir = Path(ann_root) / recipe
-    per_video = {f.stem: _parse_csv(f) for f in sorted(rdir.glob(glob_pat))}
+    per_video = {f.stem: _parse_csv(f) for f in _glob(rdir, glob_pat)}
 
     # 1) canonical description of each step number (majority vote)
     by_num: dict[int, Counter] = defaultdict(Counter)
@@ -162,8 +178,15 @@ def load_egtea(ann_root: str | Path) -> dict:
 
 
 def load_cmu(ann_root: str | Path, recipes: list[str] | None = None) -> dict:
-    """CMU-MMAC: ``<Recipe>/<Subject>_Video/<camera>.csv``, egocentric camera only, 30 fps."""
-    return load_dataset(ann_root, recipes, glob_pat=f"*_Video/*{CMU_VIEW}*.csv", fps=CMU_FPS)
+    """CMU-MMAC: ``<Recipe>/<Subject>_Video/<camera>.csv``, egocentric camera only, 30 fps.
+
+    The files in :data:`CMU_EXCLUDE` are dropped after the vocabulary is built, so the canonical
+    key-step names are the same as in the paper.
+    """
+    d = load_dataset(ann_root, recipes, glob_pat=f"*_Video/*{CMU_VIEW}*.csv", fps=CMU_FPS)
+    d["videos"] = {v: s for v, s in d["videos"].items() if v not in CMU_EXCLUDE}
+    d["recipe"] = {v: r for v, r in d["recipe"].items() if v not in CMU_EXCLUDE}
+    return d
 
 
 def _load_flat(ann_root: str | Path, recipe_name: str, fps: float) -> dict:
