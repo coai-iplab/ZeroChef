@@ -16,9 +16,9 @@
 ZeroChef is a benchmark for online open-vocabulary key-step segmentation of egocentric procedural videos: the key-steps are given as text at inference time, and every frame is labelled from the current and past frames only. Its diagnostic baseline couples a frozen video-language encoder with a lightweight causal temporal module and uses the key-step text embeddings as the classifier, so that a single trained model segments new procedures zero-shot. On six egocentric procedural datasets it performs on par with closed-vocabulary models.
 
 This repository is the code of the paper behind a Python module, with
-which every experiment can be run again. Only code is distributed: the videos and the EgoProceL
-key-step annotations come from their original sources, and the features are computed with the
-code of this package.
+which every experiment can be run again. The EgoProceL key-step annotations of the six subsets are
+in [`annotations/`](annotations); the videos come from their original sources, and the features are
+computed with the code of this package.
 
 ## Installation
 
@@ -43,7 +43,8 @@ needs `transformers` 4.29 and is best done in a separate environment (`pip insta
   runs/          results and checkpoints            <- the experiments
 ```
 
-Download the annotations from [EgoProceL](https://sid2697.github.io/egoprocel/) and the videos
+Copy the [`annotations/`](annotations) folder of this repository into `<root>/annotations/` (the
+annotations come from [EgoProceL](https://sid2697.github.io/egoprocel/)), download the videos
 from the original datasets (EGTEA Gaze+, CMU-MMAC, MECCANO, EPIC-Tents, PC Assembly and PC
 Disassembly), then extract the features and encode the vocabularies with
 [EgoVideo](https://github.com/OpenGVLab/EgoVideo):

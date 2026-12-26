@@ -2,8 +2,10 @@ Data preparation
 ================
 
 ZeroChef uses the six subsets of `EgoProceL <https://sid2697.github.io/egoprocel/>`_ and their
-key-step annotations. None of them is redistributed here: download the annotations and the videos
-from their original sources, then compute the features and the vocabulary files with this package.
+key-step annotations. The annotations of the six subsets are in the
+`annotations/ <https://github.com/coai-iplab/ZeroChef/tree/main/annotations>`_ folder of the
+repository: copy it into ``<root>/annotations/``. Download the videos from their original sources,
+then compute the features and the vocabulary files with this package.
 Everything lives in one data folder, given to :func:`zerochef.configure`:
 
 .. code-block:: text
